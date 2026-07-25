@@ -1,0 +1,139 @@
+{
+  "formatVersion": "0.1.1",
+  "units": "meters",
+  "coordinateSystem": {
+    "handedness": "right",
+    "xSemantic": "wall-horizontal",
+    "ySemantic": "wall-outward",
+    "zSemantic": "up"
+  },
+  "originM": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "surfaces": [
+    {
+      "id": "wall_main",
+      "type": "wall",
+      "originM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "uAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "vAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "widthM": 4.0,
+      "heightM": 2.5,
+      "thicknessM": 0.1,
+      "source": "measured",
+      "confidence": 0.9
+    },
+    {
+      "id": "floor",
+      "type": "floor",
+      "originM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "uAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "vAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "widthM": 4.0,
+      "heightM": 1.5,
+      "thicknessM": 0.0,
+      "source": "measured",
+      "confidence": 0.84
+    }
+  ],
+  "objects": [
+    {
+      "id": "proxy_001",
+      "type": "unknown_box",
+      "centerM": [
+        2.0,
+        0.2,
+        0.9
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "dimensionsM": [
+        0.8,
+        0.2,
+        1.2
+      ],
+      "source": "measured",
+      "confidence": 0.68
+    }
+  ],
+  "openings": [
+    {
+      "id": "window_001",
+      "type": "window",
+      "hostSurfaceId": "wall_main",
+      "originM": [
+        1.4,
+        0.0,
+        0.9
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "uAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "vAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "widthM": 1.2,
+      "heightM": 1.0,
+      "source": "measured",
+      "confidence": 0.9
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Build artifacts
+/package/
+
+# Local runtime output (logs/cache live under %APPDATA% / %LOCALAPPDATA%, but
+# ignore any that land here just in case)
+*.log
+/cache/

@@ -1,0 +1,16 @@
+# Normalize line endings to LF in the working tree on ALL platforms.
+#
+# Why: shared/examples/*/ unpacked mirrors (manifest.json, scene.json,
+# measurements.json, reference_mesh.ply, *.sha256) must be byte-identical to the
+# members packed inside the .scanpkg zip, which stores LF. On Windows with
+# core.autocrlf=true, git checked them out as CRLF and broke
+# tests/test_fixture.py::test_unpacked_mirror_matches_package. Forcing LF makes
+# the repo (and its tests) behave the same on macOS, Linux and Windows.
+* text=auto eol=lf
+
+# Binaries: never normalize.
+*.scanpkg binary
+*.skp      binary
+*.png      binary
+*.jpg      binary
+*.jpeg     binary

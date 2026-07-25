@@ -1,0 +1,17 @@
+{
+  "format" : "scanpkg",
+  "meshFile" : "reference_mesh.ply",
+  "measurementsFile" : "measurements.json",
+  "createdAt" : "2026-07-01T06:51:37Z",
+  "scanId" : "AF3807F0-7960-4C56-8DAC-CD0D3458D9A3",
+  "units" : "meters",
+  "status" : "complete",
+  "sceneFile" : "scene.json",
+  "formatVersion" : "0.1.0",
+  "previewFile" : "preview.png",
+  "generator" : {
+    "name" : "ScanToSketchUp iOS",
+    "version" : "0.1.0"
+  },
+  "projectName" : "Libre"
+}

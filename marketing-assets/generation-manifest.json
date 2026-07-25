@@ -1,0 +1,21 @@
+{
+  "generator": "codex CLI (codex exec) — native image_gen tool (gpt-image)",
+  "auth": "ChatGPT subscription / OPENAI_API_KEY (whatever codex is logged into)",
+  "note": "image_gen no expone seed determinista; para reproducir el mismo fondo, re-generar y elegir. El texto/logo/arte NO son IA: se componen con compose.py (Pillow).",
+  "command_template": "codex exec -C <dir> -s workspace-write --skip-git-repo-check --ephemeral 'Use the image generation tool to generate: <prompt>. Save it EXACTLY as ./<out> at <W>x<H>.'",
+  "assets": [
+    {
+      "out": "generated/bg-portrait-01.png",
+      "size": [1290, 2796],
+      "role": "fondo atmósfera App Store (portrait)",
+      "prompt": "technical ambient background for a 3D room-scanning app: deep near-black navy graphite #080D16, subtle perspective wireframe grid floor receding to a dim horizon in the lower third, faint steel-blue #38BDF8 volumetric glow low center, sparse floating luminous particles, cinematic high contrast, precise clean geometry, very dark minimal, large empty negative space across the upper half for a headline, engineering blueprint mood"
+    },
+    {
+      "out": "generated/bg-landscape-01.png",
+      "size": [1920, 1080],
+      "role": "fondo atmósfera social/desktop (landscape, cover-fit a OG/hero/4:3)",
+      "prompt": "technical ambient background for a 3D room-scanning app, wide cinematic: deep near-black navy graphite #080D16, subtle perspective wireframe grid floor receding across the lower third to a dim horizon, faint steel-blue #38BDF8 volumetric glow low and slightly right of center, sparse floating luminous particles, high contrast, precise clean geometry, very dark minimal, large calm empty dark space in the upper-left for a headline, engineering blueprint mood"
+    }
+  ],
+  "negative_always": "no text, no words, no letters, no UI, no logos (forzado en gen_asset.sh)"
+}

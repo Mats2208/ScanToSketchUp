@@ -1,0 +1,64 @@
+# frozen_string_literal: true
+
+require "rake/testtask"
+require "fileutils"
+
+# Pure-Ruby unit tests for the SketchUp-free logic (parsers, validation, unit
+# conversion, vector math, ZIP reader). Run with a system Ruby: `rake test`.
+# These do NOT load the SketchUp API.
+Rake::TestTask.new(:test) do |t|
+  t.libs << "tests"
+  t.libs << "src"
+  t.test_files = FileList["tests/test_*.rb"]
+  t.warning = false
+  t.verbose = true
+end
+
+# Packages the extension into a .rbz (a ZIP SketchUp installs) using the pure
+# Ruby STORED zip writer — no external tools. Bundles src/ + components/.
+desc "Build the .rbz package into package/"
+task :build do
+  $LOAD_PATH.unshift(File.expand_path("src", __dir__))
+  require "scan_to_sketchup/version"
+  require_relative "tools/rbz_writer"
+
+  base = __dir__
+  entries = []
+  # src/ contents go at the ZIP root (SketchUp extracts the .rbz straight into
+  # Plugins/), so the registrar scan_to_sketchup.rb sits at Plugins/.
+  entries.concat(ScanToSketchUp::Tools::RbzWriter.collect(File.join(base, "src"), "", ""))
+  # components/ stays a top-level folder (Plugins/components), matching
+  # Library.default_index_path's ../../../components resolution.
+  entries.concat(ScanToSketchUp::Tools::RbzWriter.collect(base, "components", ""))
+
+  out_dir = File.join(base, "package")
+  FileUtils.mkdir_p(out_dir)
+  out = File.join(out_dir, "scan_to_sketchup-#{ScanToSketchUp::VERSION}.rbz")
+  count = ScanToSketchUp::Tools::RbzWriter.write(out, entries)
+  puts "Wrote #{out} (#{count} files)"
+end
+
+# Integration test: spawns the real mock server and drives the full cloud path.
+# Gated behind RUN_INTEGRATION so `rake test` stays hermetic. Needs `webrick`.
+Rake::TestTask.new(:_integration_tests) do |t|
+  t.libs << "tests"
+  t.libs << "src"
+  t.test_files = FileList["tests/integration/test_*.rb"]
+  t.warning = false
+  t.verbose = true
+end
+
+desc "Corre los tests de integración de la nube (levanta el mock server)"
+task :"test:integration" do
+  ENV["RUN_INTEGRATION"] = "1"
+  Rake::Task[:_integration_tests].invoke
+end
+
+desc "Corre el mock server de la nube (backend/mock) con el fixture sembrado"
+task :"mock:serve" do
+  server = File.expand_path("../backend/mock/server.rb", __dir__)
+  data = File.expand_path("../backend/mock/data", __dir__)
+  ruby "#{server.inspect} --port 8787 --data #{data.inspect} --seed"
+end
+
+task default: :test

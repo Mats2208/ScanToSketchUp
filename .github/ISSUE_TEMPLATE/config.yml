@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/Mats2208/ScanToSketchUp/security/advisories/new
+    about: Please report security issues privately, never as a public issue.
+  - name: Self-hosting help
+    url: https://github.com/Mats2208/ScanToSketchUp/blob/main/docs/selfhost/README.md
+    about: Setting up your own backend — read the guide first.

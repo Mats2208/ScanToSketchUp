@@ -1,0 +1,27 @@
+# frozen_string_literal: true
+
+# Rakefile del suite de conformance QA (qa/). Zona de opencode/GLM.
+#
+#   rake -f qa/Rakefile           # = mock (hermético, default)
+#   rake -f qa/Rakefile mock      # spawn mock + corre todo
+#   rake -f qa/Rakefile prod      # contra prod (set CONF_BASE_URL); sólo lectura
+#                                 # salvo CONF_PROD_WRITE=1
+
+require "rake/testtask"
+
+CONFORMANCE = FileList["qa/conformance/test_*.rb"]
+
+Rake::TestTask.new(:_run) do |t|
+  t.libs << "qa"
+  t.test_files = CONFORMANCE
+  t.warning = false
+  t.verbose = true
+end
+
+desc "Conformance contra el mock local (hermético, default)"
+task mock: [:_run]
+
+desc "Conformance contra prod (requiere CONF_BASE_URL; sólo lectura salvo CONF_PROD_WRITE=1)"
+task prod: [:_run]
+
+task default: :mock

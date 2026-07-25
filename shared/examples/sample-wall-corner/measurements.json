@@ -1,0 +1,25 @@
+{
+  "formatVersion": "0.1.0",
+  "units": "meters",
+  "controls": [
+    {
+      "id": "ctrl_wall_width",
+      "label": "Main wall width",
+      "pointAM": [
+        0.0,
+        0.0,
+        0.05
+      ],
+      "pointBM": [
+        4.02,
+        0.0,
+        0.05
+      ],
+      "capturedM": 4.02,
+      "realM": 4.0,
+      "absoluteErrorM": 0.02,
+      "percentError": 0.5,
+      "verificationStatus": "verified"
+    }
+  ]
+}

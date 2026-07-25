@@ -1,0 +1,50 @@
+# CD - deploy the `api` Edge Function to Supabase on every push to main that
+# touches it. verify_jwt=false is deliberate: the function validates auth itself,
+# because /v1/auth/login, /refresh and /apple must be reachable unauthenticated.
+#
+# Deployment config comes from THIS repository's settings, so a fork never deploys
+# to somebody else's project:
+#
+#   Variable  SUPABASE_PROJECT_REF    Settings > Secrets and variables > Actions > Variables
+#   Secret    SUPABASE_ACCESS_TOKEN   ...  > Secrets   (Supabase Account > Access Tokens)
+#
+# If either is missing the job skips itself instead of failing, so a fork that
+# doesn't use CD keeps a green Actions tab. See docs/selfhost/02-deploy.md.
+name: deploy-edge-function
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/supabase/functions/**'
+      - '.github/workflows/deploy-edge-function.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+    steps:
+      - name: Check whether CD is configured here
+        id: guard
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$PROJECT_REF" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Deploy skipped::Set the SUPABASE_PROJECT_REF variable and the SUPABASE_ACCESS_TOKEN secret to enable continuous deployment. See docs/selfhost/02-deploy.md."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.configured == 'true'
+
+      - uses: supabase/setup-cli@v1
+        if: steps.guard.outputs.configured == 'true'
+        with:
+          version: latest
+
+      - name: Deploy api
+        if: steps.guard.outputs.configured == 'true'
+        working-directory: backend
+        run: supabase functions deploy api --project-ref "$PROJECT_REF" --no-verify-jwt

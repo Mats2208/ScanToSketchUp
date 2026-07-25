@@ -1,0 +1,49 @@
+// ScanToSketchUp - local iOS build configuration.
+//
+// COPY THIS FILE to Config/Local.xcconfig and fill in your own values:
+//
+//     cp Config/Local.example.xcconfig Config/Local.xcconfig
+//     xcodegen generate
+//
+// Config/Local.xcconfig is git-ignored. Nothing in it is a cryptographic secret,
+// but every value is specific to YOUR deployment - if these travelled in the
+// repository, every clone would point at your infrastructure.
+//
+// Prefer a UI over editing this by hand?  python selfhost/panel.py
+
+// ---------------------------------------------------------------------------
+// Code signing
+// ---------------------------------------------------------------------------
+
+// Your Apple Developer Team ID (Apple Developer -> Membership -> Team ID).
+// Leave EMPTY to build for the simulator only.
+SCAN_DEVELOPMENT_TEAM =
+
+// Your own bundle identifier. It MUST differ from anyone else's: reusing another
+// developer's bundle ID breaks provisioning and App Store Connect.
+SCAN_BUNDLE_ID = com.example.scantosketchup
+
+// URL scheme for the Sign in with Apple callback. Derive it from your bundle ID
+// so it cannot collide with another app installed on the same device.
+SCAN_URL_SCHEME = comexamplescantosketchup
+
+// Support address shown in the app's Settings tab. Leave EMPTY to hide the
+// "contact support" row entirely - better than shipping a dead mailto.
+SCAN_SUPPORT_EMAIL =
+
+// ---------------------------------------------------------------------------
+// Cloud backend (optional)
+// ---------------------------------------------------------------------------
+
+// Base URL of YOUR self-hosted backend, no trailing slash:
+//     https://<your-project-ref>.supabase.co/functions/v1/api
+//
+// LEAVE EMPTY to run the app in local mode: scanning, measuring and exporting a
+// .scanpkg all work with no account and no server. The Cloud tab will tell the
+// user to configure a server.
+//
+// For development against the local mock (see backend/mock), set the
+// SCAN_CLOUD_BASE_URL environment variable in the Xcode scheme instead of
+// changing this - that override wins at runtime:
+//     SCAN_CLOUD_BASE_URL = http://127.0.0.1:8787
+SCAN_CLOUD_BASE_URL =

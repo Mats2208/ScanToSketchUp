@@ -1,0 +1,93 @@
+# CI - build and test the iOS app (ios-scanner/).
+#
+# Generates the project with xcodegen (the .xcodeproj is never committed), builds
+# for the simulator, and runs the unit tests. No signing: CI has no Team ID and
+# does not need one.
+#
+# Config/Local.xcconfig is git-ignored on purpose (it holds each developer's team
+# ID, bundle ID and backend URL), so CI creates a throwaway one from the committed
+# example. That also means this workflow verifies the example stays valid.
+name: ios-build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ios-scanner/**'
+      - 'ios-scannerTests/**'
+      - 'Config/**'
+      - 'project.yml'
+      - '.github/workflows/ios-build.yml'
+  pull_request:
+    paths:
+      - 'ios-scanner/**'
+      - 'ios-scannerTests/**'
+      - 'Config/**'
+      - 'project.yml'
+      - '.github/workflows/ios-build.yml'
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Create a CI build config
+        run: |
+          cp Config/Local.example.xcconfig Config/Local.xcconfig
+          # No signing identity on CI, and a bundle ID that cannot collide with
+          # anyone's real one. No backend: this also exercises local mode.
+          cat >> Config/Local.xcconfig <<'EOF'
+
+          // --- overridden by CI ---
+          SCAN_DEVELOPMENT_TEAM =
+          SCAN_BUNDLE_ID = com.example.scantosketchup.ci
+          SCAN_URL_SCHEME = comexamplescantosketchupci
+          SCAN_CLOUD_BASE_URL =
+          EOF
+
+      - name: Generate the project
+        run: xcodegen generate
+
+      - name: Build (simulator, generic destination)
+        run: |
+          xcodebuild build \
+            -project ScanToSketchUp.xcodeproj \
+            -scheme ScanToSketchUp \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
+
+      # `xcodebuild test` needs a concrete device, unlike the build above. Naming
+      # one pins the workflow to whatever the runner image happens to ship: the
+      # image dropped "iPhone 16 Pro" and the job failed for that reason alone.
+      # So ask the runner what it has and take the first available iOS simulator.
+      - name: Pick an available iOS simulator
+        id: sim
+        run: |
+          udid=$(xcrun simctl list devices available -j | jq -r '
+            .devices
+            | to_entries
+            | map(select(.key | test("SimRuntime\\.iOS")))
+            | map(.value[])
+            | map(select(.isAvailable))
+            | .[0].udid // empty')
+          if [ -z "$udid" ]; then
+            echo "::error title=No iOS simulator::The runner image exposes no available iOS simulator."
+            xcrun simctl list devices available
+            exit 1
+          fi
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+          echo "Testing on $(xcrun simctl list devices available -j | jq -r --arg u "$udid" '
+            [.devices[][] | select(.udid == $u)] | .[0].name') ($udid)"
+
+      - name: Test (simulator)
+        run: |
+          xcodebuild test \
+            -project ScanToSketchUp.xcodeproj \
+            -scheme ScanToSketchUp \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -only-testing:ScanToSketchUpTests \
+            CODE_SIGNING_ALLOWED=NO

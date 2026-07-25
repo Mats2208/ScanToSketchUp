@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Mats2208/ScanToSketchUp/main/shared/schemas/measurements.schema.json",
+  "title": "ScanPkg Measurements",
+  "description": "Manual control measurements for a .scanpkg package (format 0.1.0). Records captured-vs-real values used to verify metric scale. Scale is never corrected silently: a global correction is only recorded after explicit user confirmation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "units", "controls"],
+  "$defs": {
+    "vector3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "capturedM",
+        "verificationStatus"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string" },
+        "pointAM": {
+          "$ref": "#/$defs/vector3",
+          "description": "Optional first picked point, in scene coordinates (meters)."
+        },
+        "pointBM": {
+          "$ref": "#/$defs/vector3",
+          "description": "Optional second picked point, in scene coordinates (meters)."
+        },
+        "capturedM": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Distance captured by the scanner, in meters."
+        },
+        "realM": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Ground-truth distance measured with tape/laser, in meters. Absent until entered."
+        },
+        "absoluteErrorM": {
+          "type": "number",
+          "minimum": 0,
+          "description": "abs(capturedM - realM). Present once realM is set."
+        },
+        "percentError": {
+          "type": "number",
+          "description": "100 * (capturedM - realM) / realM. Present once realM is set."
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["pending", "verified", "failed"],
+          "description": "pending: no realM yet. verified/failed: realM entered and within/outside tolerance."
+        }
+      }
+    },
+    "scaleCorrection": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A global scale correction. Only present after explicit user confirmation. Never applied silently.",
+      "required": [
+        "originalValueM",
+        "realValueM",
+        "correctionFactor",
+        "confirmedBy",
+        "confirmedAt",
+        "applied"
+      ],
+      "properties": {
+        "originalValueM": { "type": "number", "exclusiveMinimum": 0 },
+        "realValueM": { "type": "number", "exclusiveMinimum": 0 },
+        "correctionFactor": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "realValueM / originalValueM."
+        },
+        "confirmedBy": {
+          "type": "string",
+          "minLength": 1,
+          "description": "User who explicitly confirmed the global correction."
+        },
+        "confirmedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "applied": {
+          "type": "boolean",
+          "description": "Whether the factor was applied to the exported scene geometry."
+        }
+      }
+    }
+  },
+  "properties": {
+    "formatVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "units": {
+      "type": "string",
+      "const": "meters"
+    },
+    "controls": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/control" }
+    },
+    "scaleCorrection": {
+      "$ref": "#/$defs/scaleCorrection"
+    }
+  }
+}

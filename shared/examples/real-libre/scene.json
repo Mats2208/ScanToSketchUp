@@ -1,0 +1,136 @@
+{
+  "objects" : [
+
+  ],
+  "coordinateSystem" : {
+    "handedness" : "right",
+    "zSemantic" : "up",
+    "ySemantic" : "wall-outward",
+    "xSemantic" : "wall-horizontal"
+  },
+  "formatVersion" : "0.1.0",
+  "originM" : [
+    0,
+    0,
+    0
+  ],
+  "surfaces" : [
+    {
+      "type" : "floor",
+      "vAxis" : [
+        0,
+        1,
+        0
+      ],
+      "originM" : [
+        0.030319071662768593,
+        -3.6686373669932566,
+        -1.1771302326580145e-12
+      ],
+      "normal" : [
+        0,
+        0,
+        1
+      ],
+      "uAxis" : [
+        1,
+        0,
+        0
+      ],
+      "thicknessM" : 0,
+      "id" : "floor",
+      "heightM" : 3.700002839239586,
+      "source" : "measured",
+      "confidence" : 1,
+      "widthM" : 7.414314052342253
+    },
+    {
+      "type" : "wall",
+      "vAxis" : [
+        0,
+        0,
+        1
+      ],
+      "originM" : [
+        -5.11856379971037e-17,
+        -0.001398241941866315,
+        -0.2696153245248858
+      ],
+      "normal" : [
+        2.775569998482247e-17,
+        -1,
+        0
+      ],
+      "uAxis" : [
+        1,
+        2.775569998482247e-17,
+        -0
+      ],
+      "thicknessM" : 0.1,
+      "id" : "wall_main",
+      "heightM" : 2.709438681602478,
+      "source" : "measured",
+      "confidence" : 1,
+      "widthM" : 7.425861453178706
+    },
+    {
+      "type" : "wall",
+      "vAxis" : [
+        0,
+        0,
+        1
+      ],
+      "originM" : [
+        7.429010888557348,
+        0.031114386949831277,
+        -0.18918279030705132
+      ],
+      "normal" : [
+        -0.9999515059381989,
+        0.009848135454395638,
+        0
+      ],
+      "uAxis" : [
+        -0.009848135454395638,
+        -0.9999515059381989,
+        0
+      ],
+      "thicknessM" : 0.1,
+      "id" : "wall_second",
+      "heightM" : 2.6270577907562256,
+      "source" : "measured",
+      "confidence" : 0.8945456493992521,
+      "widthM" : 3.569127436299565
+    },
+    {
+      "type" : "ceiling",
+      "vAxis" : [
+        0,
+        -1,
+        0
+      ],
+      "originM" : [
+        0,
+        0.03136314335149076,
+        2.3684434056033243
+      ],
+      "normal" : [
+        0,
+        0,
+        -1
+      ],
+      "uAxis" : [
+        1,
+        0,
+        0
+      ],
+      "thicknessM" : 0,
+      "id" : "ceiling",
+      "heightM" : 3.6987748539100065,
+      "source" : "measured",
+      "confidence" : 1,
+      "widthM" : 7.432650264655178
+    }
+  ],
+  "units" : "meters"
+}

@@ -1,0 +1,34 @@
+# CI — Conformance QA del contrato /v1 (qa/).
+# Corre la suite black-box contra el mock hermético en cada PR/push que toque el
+# contrato o su implementación. Es la puerta automática que antes hacía QA a mano.
+name: qa-conformance
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'qa/**'
+      - 'backend/mock/**'
+      - 'backend/supabase/functions/**'
+      - 'shared/docs/CLOUD_API.md'
+      - '.github/workflows/qa-conformance.yml'
+  pull_request:
+    paths:
+      - 'qa/**'
+      - 'backend/mock/**'
+      - 'backend/supabase/functions/**'
+      - 'shared/docs/CLOUD_API.md'
+      - '.github/workflows/qa-conformance.yml'
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Install deps (webrick es bundled, no default en 3.x)
+        run: gem install rake minitest webrick --no-document
+      - name: Conformance (mock hermético)
+        run: rake -f qa/Rakefile mock

@@ -1,0 +1,17 @@
+{
+  "units" : "meters",
+  "scanId" : "5B19A698-C8BD-430E-9D56-EA2E04349C19",
+  "projectName" : "Esquina",
+  "status" : "complete",
+  "meshFile" : "reference_mesh.ply",
+  "measurementsFile" : "measurements.json",
+  "sceneFile" : "scene.json",
+  "createdAt" : "2026-07-01T07:12:01Z",
+  "generator" : {
+    "name" : "ScanToSketchUp iOS",
+    "version" : "0.1.0"
+  },
+  "formatVersion" : "0.1.0",
+  "format" : "scanpkg",
+  "previewFile" : "preview.png"
+}

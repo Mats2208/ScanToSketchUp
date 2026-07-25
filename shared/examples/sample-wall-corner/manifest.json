@@ -1,0 +1,17 @@
+{
+  "format": "scanpkg",
+  "formatVersion": "0.1.0",
+  "scanId": "11111111-2222-4333-8444-555555555555",
+  "projectName": "Sample Wall Corner",
+  "createdAt": "2026-01-01T12:00:00Z",
+  "units": "meters",
+  "status": "complete",
+  "sceneFile": "scene.json",
+  "meshFile": "reference_mesh.ply",
+  "measurementsFile": "measurements.json",
+  "previewFile": "preview.png",
+  "generator": {
+    "name": "ScanToSketchUp iOS",
+    "version": "0.1.0"
+  }
+}

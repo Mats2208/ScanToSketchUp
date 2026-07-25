@@ -1,0 +1,34 @@
+# CI — Tests de la extensión SketchUp (sketchup-extension/).
+# Unit tests puro-Ruby (NO cargan la API de SketchUp) + el test de integración de
+# la nube (levanta el mock server). Corre en cada PR/push que toque la extensión.
+name: extension-tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sketchup-extension/**'
+      - 'backend/mock/**'
+      - '.github/workflows/extension-tests.yml'
+  pull_request:
+    paths:
+      - 'sketchup-extension/**'
+      - 'backend/mock/**'
+      - '.github/workflows/extension-tests.yml'
+
+jobs:
+  ruby-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Install deps
+        run: gem install rake minitest webrick --no-document
+      - name: Unit tests (SketchUp-free)
+        run: cd sketchup-extension && rake test
+      - name: Integration test (mock server, cloud path)
+        run: cd sketchup-extension && rake test:integration
+      - name: Build .rbz (sanity del empaquetado)
+        run: cd sketchup-extension && rake build

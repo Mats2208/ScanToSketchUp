@@ -1,0 +1,30 @@
+{
+  "product": "ScanToSketchUp",
+  "repo_name": "ScanToMesh (working name; public name is ScanToSketchUp)",
+  "bundle_id": "com.example.scantosketchup",
+  "version": "0.1.0",
+  "category": "Graphics & Design",
+  "language": "es-AR (Rioplatense, vos-form)",
+  "problem": "Los remodeladores pierden horas midiendo a mano y remodelando el espacio en SketchUp antes de poder mostrarle un preview al cliente. ScanToSketchUp escanea con LiDAR la pared/esquina/cuarto que importa y genera al instante un paquete 3D métrico (.scanpkg) que abre en SketchUp.",
+  "target_user": "Contratistas de remodelación residencial y diseñadores de interiores que cotizan en obra y diseñan en SketchUp. El usuario del 'momento de cotizar': parado en la cocina del cliente, quiere mostrar un preview a escala antes de irse.",
+  "positioning": "The quote-moment tool — entrás, escaneás la pared/esquina que importa, mostrás un preview a escala en SketchUp antes de irte. Minutos, no días. Es un canvas 3D métrico, no un gemelo digital fotorrealista.",
+  "benefits": [
+    {"feature": "Captura RoomPlan/LiDAR on-device con procesado local instantáneo", "benefit": "Mostrale al cliente un modelo a escala antes de irte — minutos, no la espera de 2-4 días de la nube de la competencia."},
+    {"feature": "Escaneo por secciones (pared/esquina/cuarto, no toda la casa)", "benefit": "Escaneá solo lo que vas a cotizar. No pagás por metros que no tocás."},
+    {"feature": "RoomPlan detecta paredes, ventanas y puertas como aberturas reales", "benefit": "Tu escaneo vuelve como arquitectura de verdad — ventanas y puertas ubicadas, no una mancha plana."},
+    {"feature": "Verificación por medida de control con tolerancia (±0.5-5%)", "benefit": "Confiá en las cotas — verificá cualquier medida contra metro/láser y obtené un check verde."},
+    {"feature": "Export de un toque + sync que abre directo en SketchUp", "benefit": "Del escaneo a SketchUp sin mover archivos — compartí o sincronizá y abrilo directo."}
+  ],
+  "app_oneliner": "Escaneá con LiDAR y exportá un canvas 3D métrico para SketchUp.",
+  "assets_available": {
+    "logo": "ios-scanner/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png (cubo hexagonal wireframe, glow cian sobre navy)",
+    "illustrations": [
+      "onb1 = iPhone mostrando cuarto wireframe en perspectiva (RoomPlan)",
+      "onb2 = iPhone escaneando, nube de puntos cian (captura)",
+      "onb3 = muro isométrico con cotas/dimensiones (medidas)",
+      "onb4 = transformación escaneo -> cuarto amoblado 3D (overview)"
+    ],
+    "note_no_real_ui_captures": "RoomPlan/ARKit no renderizan en simulador. Pantallas de UI puras (Home, ScanReview demo, SceneKit 3D, Onboarding, Projects, Export) SÍ capturan en simulador si se quiere sumar screenshots reales de UI."
+  },
+  "capture_gap": "No hay screenshots reales de la UI en el repo. La campaña v1 usa las ilustraciones oficiales onb1-4 + icono (arte auténtico del propio producto). Para slots que pidan UI real (App Store), capturar en device (escáner LiDAR) o en simulador (UI pura) y dejar en captures/raw/."
+}

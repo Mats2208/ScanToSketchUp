@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Mats2208/ScanToSketchUp/main/shared/schemas/manifest.schema.json",
+  "title": "ScanPkg Manifest",
+  "description": "Top-level manifest for a .scanpkg package (format 0.1.3). Frozen contract shared between the iOS scanner and the SketchUp Windows extension. 0.1.3 adds the optional objectModelFile member pointer (CP-0004): the scan's native USDZ model, so the iOS app can restore its 3D preview after a cloud round-trip. Consumers that don't understand it ignore the field and the extra zip member.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatVersion",
+    "scanId",
+    "projectName",
+    "createdAt",
+    "units",
+    "status",
+    "sceneFile",
+    "meshFile",
+    "measurementsFile",
+    "generator"
+  ],
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "scanpkg",
+      "description": "Constant identifying the package format."
+    },
+    "formatVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of the package format. Consumers must reject incompatible major versions."
+    },
+    "scanId": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      "description": "UUID identifying this scan."
+    },
+    "projectName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable project name."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 creation timestamp."
+    },
+    "units": {
+      "type": "string",
+      "const": "meters",
+      "description": "Internal units. Always meters for format 0.1.0."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "complete"],
+      "description": "Lifecycle status of the package."
+    },
+    "sceneFile": {
+      "type": "string",
+      "const": "scene.json"
+    },
+    "meshFile": {
+      "type": "string",
+      "const": "reference_mesh.ply"
+    },
+    "measurementsFile": {
+      "type": "string",
+      "const": "measurements.json"
+    },
+    "previewFile": {
+      "type": "string",
+      "description": "Optional preview image path, relative to the package root.",
+      "default": "preview.png"
+    },
+    "objectModelFile": {
+      "type": "string",
+      "description": "Optional native 3D model (USDZ) path, relative to the package root — present only when the member exists (CP-0004, 0.1.3). Same pattern as previewFile.",
+      "default": "object_model.usdz"
+    },
+    "checksumSHA256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Optional SHA-256 of the package, recorded outside the zip by the exporter. Not required inside the manifest."
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        }
+      }
+    }
+  }
+}

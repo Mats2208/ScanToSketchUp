@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scan To SketchUp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" id="brand-mark"></span>
+      <span class="brand-name">Scan&nbsp;To&nbsp;SketchUp</span>
+    </div>
+    <nav id="nav" class="hidden">
+      <button class="nav-item" data-view="scans"><span class="ico" data-ico="cloud"></span>Escaneos</button>
+      <button class="nav-item" data-view="components"><span class="ico" data-ico="cube"></span>Componentes</button>
+      <button class="nav-item" data-view="settings"><span class="ico" data-ico="gear"></span>Ajustes</button>
+    </nav>
+    <div id="profile-chip" class="hidden">
+      <span class="avatar" id="avatar">?</span>
+      <span class="profile-email" id="profile-email"></span>
+      <button id="btn-logout" class="btn ghost sm">Salir</button>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- LOGIN / WELCOME -->
+    <section id="view-login" class="view">
+      <div class="welcome">
+        <div class="welcome-hero">
+          <span class="hero-mark" id="hero-mark"></span>
+          <h1>Tu nube de escaneos y componentes</h1>
+          <p class="muted" id="login-hero-text">Conectá tu cuenta para traer tus escaneos del iPhone y tu biblioteca de componentes a SketchUp.</p>
+        </div>
+        <form id="login-form" class="card login-card">
+          <label>Email <input type="email" id="acc-email" autocomplete="username" placeholder="tu@email.com" /></label>
+          <label>Contraseña <input type="password" id="acc-password" autocomplete="current-password" placeholder="••••••••" /></label>
+          <button type="submit" class="btn primary block">Ingresar</button>
+          <div class="divider"><span>o</span></div>
+          <button type="button" id="btn-google" class="btn google block"><span class="ico" data-ico="google"></span> Ingresar con Google</button>
+          <button type="button" id="btn-apple" class="btn apple block"><span class="ico" data-ico="apple"></span> Ingresar con Apple</button>
+          <p id="sso-status" class="google-status hidden"></p>
+          <button type="button" id="btn-offline" class="linkish">Usar sin conexión (carpeta local)</button>
+        </form>
+
+        <!-- Shown instead of the form when this installation has no backend.
+             ScanToSketchUp ships no shared server: each install points at its own. -->
+        <div id="no-server" class="card login-card hidden">
+          <h3>Sin servidor configurado</h3>
+          <p class="muted">
+            ScanToSketchUp no tiene un servidor compartido: cada equipo hospeda el suyo.
+            Importar un <code>.scanpkg</code> desde una carpeta local funciona sin ninguna cuenta.
+          </p>
+          <p class="muted">
+            Si tu equipo ya tiene uno, pegá su dirección en
+            <strong>Configuración &rarr; Servidor</strong>. Si querés levantar el tuyo,
+            la guía está en <code>docs/selfhost/</code> del repositorio.
+          </p>
+          <button type="button" id="btn-no-server-settings" class="btn primary block">Ir a Configuración</button>
+          <button type="button" id="btn-no-server-local" class="linkish">Usar una carpeta local</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCANEOS (nube + local unificados) -->
+    <section id="view-scans" class="view hidden">
+      <div class="view-head">
+        <div><h2><span class="ico" data-ico="cloud"></span> Tus escaneos</h2>
+          <p class="muted">Desde tu iPhone (nube) o una carpeta local.</p></div>
+        <div class="head-actions">
+          <button id="btn-new-folder" class="btn ghost"><span class="ico" data-ico="folder"></span> Nueva carpeta</button>
+          <button id="btn-select-mode" class="btn ghost">Seleccionar</button>
+          <button id="btn-move-selected" class="btn ghost hidden">Mover selección…</button>
+          <button id="btn-scans-refresh" class="btn ghost"><span class="ico" data-ico="refresh"></span> Actualizar</button>
+        </div>
+      </div>
+      <div class="segmented" id="scans-filter">
+        <button class="seg active" data-filter="all">Todos</button>
+        <button class="seg" data-filter="cloud">Nube</button>
+        <button class="seg" data-filter="local">Local</button>
+      </div>
+      <div id="local-folder-bar" class="folder-bar hidden">
+        <span class="muted">Carpeta local: <code id="projects-folder">(sin configurar)</code></span>
+        <button id="btn-change-folder" class="btn ghost sm">Cambiar…</button>
+      </div>
+      <div id="scans-body" class="cards-list"></div>
+    </section>
+
+    <!-- COMPONENTES -->
+    <section id="view-components" class="view hidden">
+      <div class="view-head">
+        <div><h2><span class="ico" data-ico="cube"></span> Biblioteca de componentes</h2>
+          <p class="muted">Tus componentes en la nube y locales.</p></div>
+        <div class="head-actions">
+          <button id="btn-add-selection" class="btn primary"><span class="ico" data-ico="plus"></span> Agregar selección</button>
+          <button id="btn-sync-components" class="btn ghost"><span class="ico" data-ico="refresh"></span> Actualizar</button>
+        </div>
+      </div>
+      <div class="segmented" id="components-filter">
+        <button class="seg active" data-filter="all">Todos</button>
+        <button class="seg" data-filter="cloud">Nube</button>
+        <button class="seg" data-filter="local">Local</button>
+      </div>
+      <div class="toolbar">
+        <input id="components-search" type="search" placeholder="Buscar componente…" />
+        <select id="components-category"><option value="">Todas las categorías</option></select>
+        <button id="btn-replace-proxy" class="btn ghost">Reemplazar proxy seleccionado</button>
+      </div>
+      <div id="components-body"></div>
+    </section>
+
+    <!-- SCENE PREVIEW -->
+    <section id="view-scene" class="view hidden">
+      <div class="view-head"><h2 id="scene-title">Escena</h2></div>
+      <div id="scene-body"><p class="empty">Seleccioná un escaneo y tocá Preview.</p></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="view hidden">
+      <div class="view-head"><h2><span class="ico" data-ico="gear"></span> Ajustes</h2></div>
+      <form id="settings-form" class="card">
+        <label>Carpeta de componentes <input type="text" id="set-components-folder" /></label>
+        <label>Unidades de visualización
+          <select id="set-display-units">
+            <option value="m">Metros</option><option value="cm">Centímetros</option><option value="ft_in">Pies y pulgadas</option>
+          </select>
+        </label>
+        <label>Tolerancia de dimensiones (m) <input type="number" step="0.001" min="0.001" id="set-tolerance" /></label>
+        <label class="check"><input type="checkbox" id="set-polling" /> Polling automático</label>
+        <label>Intervalo de polling (s) <input type="number" min="1" step="1" id="set-polling-interval" /></label>
+        <label class="hidden"><input type="text" id="set-input-folder" /></label>
+        <details class="advanced">
+          <summary>Avanzado (desarrollo)</summary>
+          <label>Servidor de la nube <input type="text" id="set-server-url" /></label>
+          <small>Dejalo en el valor por defecto. Cambialo solo para apuntar a un backend de prueba.</small>
+        </details>
+        <button type="submit" class="btn primary">Guardar</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Chooser de destino al agregar componente -->
+  <div id="add-dest-modal" class="modal-overlay hidden">
+    <div class="modal card">
+      <h3>¿Dónde guardar el componente?</h3>
+      <p class="muted">Se agrega tu selección de SketchUp a la biblioteca.</p>
+      <label class="check"><input type="checkbox" id="add-as-assembly"> Guardar como conjunto (una sola entrada, separable con Explotar)</label>
+      <div class="modal-actions">
+        <button class="btn primary" data-dest="cloud"><span class="ico" data-ico="cloud"></span> Mi nube</button>
+        <button class="btn ghost" data-dest="local">Solo local</button>
+        <button class="btn ghost" data-dest="cancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmación genérica: window.confirm/prompt no funcionan dentro de
+       UI::HtmlDialog (CEF de SketchUp no implementa el JS-dialog handler). -->
+  <div id="confirm-modal" class="modal-overlay hidden">
+    <div class="modal card">
+      <h3 id="confirm-title">Confirmar</h3>
+      <p class="muted" id="confirm-message"></p>
+      <input type="text" id="confirm-input" class="hidden">
+      <div class="modal-actions">
+        <button class="btn danger" id="confirm-ok">Confirmar</button>
+        <button class="btn ghost" id="confirm-cancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mover un escaneo a otra carpeta (lista dinámica de carpetas del usuario;
+       no un <select> porque hay que resaltar la carpeta actual). -->
+  <div id="move-folder-modal" class="modal-overlay hidden">
+    <div class="modal card">
+      <h3 id="move-folder-title">Mover a carpeta</h3>
+      <div id="move-folder-list" class="move-folder-list"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="move-folder-cancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+  <script src="app.js"></script>
+</body>
+</html>

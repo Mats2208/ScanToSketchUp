@@ -1,0 +1,17 @@
+{
+  "generator" : {
+    "version" : "0.1.0",
+    "name" : "ScanToSketchUp iOS"
+  },
+  "units" : "meters",
+  "status" : "complete",
+  "sceneFile" : "scene.json",
+  "createdAt" : "2026-07-01T07:10:33Z",
+  "meshFile" : "reference_mesh.ply",
+  "previewFile" : "preview.png",
+  "formatVersion" : "0.1.0",
+  "projectName" : "Pared",
+  "scanId" : "A3961DCD-F255-4F86-82CC-466E495044E7",
+  "format" : "scanpkg",
+  "measurementsFile" : "measurements.json"
+}

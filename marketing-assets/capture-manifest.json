@@ -1,0 +1,17 @@
+{
+  "device": "iPhone 17 Pro (iOS 26.2) simulador, apariencia OSCURA, status bar 9:41 / batería full",
+  "how": "Automatizado con XCUITest (ios-scannerUITests/CaptureUITests.swift) navegando por coordenadas normalizadas; screenshots extraídos del .xcresult. Repetible.",
+  "note": "RoomPlan/ARKit no renderizan en simulador (sin cámara/LiDAR), así que las pantallas del escáner en vivo NO se capturan acá. La sesión demo del backend está vencida, por eso Biblioteca/Nube muestran estados de error — no se usan.",
+  "real_ui_captures": [
+    {"id": "01-home", "path": "captures/raw/01-home.png", "quality": "usar", "used_in": ["01b-overview-real"], "shows": "dashboard Inicio: CTA nuevo escaneo, tarjetas Cuarto/Malla, stats, nube"},
+    {"id": "04-ajustes", "path": "captures/raw/04-ajustes.png", "quality": "usar", "used_in": ["03b-measurements-real"], "shows": "unidades, TOLERANCIA ±1.0% (verificación de medidas), legal"},
+    {"id": "05-nuevo-escaneo", "path": "captures/raw/05-nuevo-escaneo.png", "quality": "usar", "used_in": ["05b-nuevo-proyecto-real"], "shows": "sheet Nuevo proyecto: nombre + método + Crear"},
+    {"id": "02-biblioteca", "path": "captures/raw/02-biblioteca.png", "quality": "descartada", "why": "estado de error (sesión vencida)"},
+    {"id": "03-nube", "path": "captures/raw/03-nube.png", "quality": "descartada", "why": "requiere sesión de nube activa"}
+  ],
+  "brand_illustrations": [
+    {"id": "icon", "path": "ios-scanner/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"},
+    {"id": "onb1..4", "path": "ios-scanner/Assets.xcassets/onb{1..4}.imageset/", "shows": "RoomPlan, captura, cotas, transformación escaneo->modelo"}
+  ],
+  "regenerate_screenshots": "xcodebuild test -scheme ScanToSketchUp -only-testing:ScanToSketchUpUITests/CaptureUITests -destination 'id=<sim>' -resultBundlePath out.xcresult ; luego xcrun xcresulttool export attachments --path out.xcresult --output-path <dir>"
+}

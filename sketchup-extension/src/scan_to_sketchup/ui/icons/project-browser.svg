@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- carpeta con cubo (proyectos de escaneo) -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 8a2 2 0 0 1 2-2h7l3 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+          fill="#f3d9a8" stroke="#b07d2b" stroke-width="1.6"/>
+    <path d="M16 13l-5 2.3v4.4l5 2.3 5-2.3v-4.4z" fill="#dbe7f6" stroke="#2f5e9e" stroke-width="1.4"/>
+    <path d="M11 15.3l5 2.3 5-2.3M16 17.6v4.7" fill="none" stroke="#2f5e9e" stroke-width="1.4"/>
+  </g>
+</svg>

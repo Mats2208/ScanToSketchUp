@@ -1,0 +1,70 @@
+# Xcode project is generated from project.yml by XcodeGen — do not commit it.
+*.xcodeproj/
+*.xcworkspace/
+!default.xcworkspace
+
+# Xcode / build artifacts
+DerivedData/
+build/
+.build/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.swiftpm/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Secrets / creds — NUNCA commitear tokens, service keys ni .env de Supabase.
+# El backend real se gestiona con el CLI de Supabase y un access token local.
+.env
+.env.*
+**/.env
+**/.env.*
+# ...but the templates ARE committed. These negations must come AFTER the broad
+# patterns above, or they get re-ignored by them.
+!.env.example
+!**/.env.example
+**/.temp/
+*.pem
+*.key
+
+# Local iOS build config: team ID, bundle ID and the operator's backend URL.
+# The committed template is Config/Local.example.xcconfig.
+Config/Local.xcconfig
+!Config/Local.example.xcconfig
+
+# Operator-completed legal documents and private operating notes. The templates
+# with placeholders ARE committed; the filled-in versions are not.
+local/
+
+# Local editor/agent settings.
+.claude/settings.local.json
+
+# WHOAMI.md — identidad local del worktree (AGENTS.md §7). Marca por-worktree,
+# no viaja por git (lo crea quien arma el worktree).
+WHOAMI.md
+
+# Note: shared/examples/*.scanpkg and the unpacked mirror ARE committed on purpose —
+# they are the fixture the SketchUp/Windows team consumes.
+
+# Scratch area for this session: files pulled out of the repo, awaiting your
+# deletion (the remote bridge can move files but cannot delete them).
+_to_delete/
+
+# Scratch tarballs (staging files out to the sandbox for tests/audits).
+*.tgz
+_scratch/

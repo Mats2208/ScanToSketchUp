@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Mats2208/ScanToSketchUp/main/shared/schemas/scene.schema.json",
+  "title": "ScanPkg Scene",
+  "description": "Geometric scene of a .scanpkg package (format 0.1.2). All coordinates are in meters, right-handed, Z-up. X runs horizontally along the main wall, Y points outward from the main wall. 0.1.1 adds the optional openings[] array (CP-0001). 0.1.2 adds the optional surface.polygonM outline for non-rectangular floors/walls (CP-0005).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "units",
+    "coordinateSystem",
+    "originM",
+    "surfaces",
+    "objects"
+  ],
+  "$defs": {
+    "vector3": {
+      "type": "array",
+      "description": "A 3D vector [x, y, z] in meters (or unitless for axes/normals).",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "source": {
+      "type": "string",
+      "enum": ["measured", "inferred", "manual"],
+      "description": "How the value was obtained."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence in [0, 1]."
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "originM",
+        "normal",
+        "uAxis",
+        "vAxis",
+        "widthM",
+        "heightM",
+        "thicknessM",
+        "source",
+        "confidence"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": ["wall", "floor", "ceiling", "surface"],
+          "description": "Semantic surface type."
+        },
+        "originM": { "$ref": "#/$defs/vector3" },
+        "normal": { "$ref": "#/$defs/vector3" },
+        "uAxis": {
+          "$ref": "#/$defs/vector3",
+          "description": "In-plane axis along which widthM is measured."
+        },
+        "vAxis": {
+          "$ref": "#/$defs/vector3",
+          "description": "In-plane axis along which heightM is measured."
+        },
+        "widthM": { "type": "number", "exclusiveMinimum": 0 },
+        "heightM": { "type": "number", "exclusiveMinimum": 0 },
+        "thicknessM": { "type": "number", "minimum": 0 },
+        "source": { "$ref": "#/$defs/source" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "polygonM": {
+          "type": "array",
+          "description": "Optional (0.1.2+, CP-0005). True outline of a non-rectangular floor/wall as an ordered ring of coplanar points in the scene frame (meters, same frame as originM). When present, the consumer builds this polygon face; when absent it falls back to the widthM x heightM rectangle. The bounding-rectangle fields stay required so a consumer that ignores polygonM still imports a valid rectangular surface. Only emitted when the surface is meaningfully non-rectangular.",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/vector3" }
+        }
+      }
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "centerM",
+        "xAxis",
+        "yAxis",
+        "zAxis",
+        "dimensionsM",
+        "source",
+        "confidence"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "description": "Object type. For 0.1.0, proxy objects are 'unknown_box'.",
+          "examples": ["unknown_box"]
+        },
+        "centerM": { "$ref": "#/$defs/vector3" },
+        "xAxis": { "$ref": "#/$defs/vector3" },
+        "yAxis": { "$ref": "#/$defs/vector3" },
+        "zAxis": { "$ref": "#/$defs/vector3" },
+        "dimensionsM": {
+          "$ref": "#/$defs/vector3",
+          "description": "Full extents [x, y, z] of the bounding box in meters."
+        },
+        "source": { "$ref": "#/$defs/source" },
+        "confidence": { "$ref": "#/$defs/confidence" }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "description": "A window/door/opening cut into a wall (CP-0001, 0.1.1). An oriented rectangle in the same scene frame as surfaces, plus a host-wall hint. The consumer projects it onto the host wall and subtracts it (a through-cut).",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "hostSurfaceId",
+        "originM",
+        "normal",
+        "uAxis",
+        "vAxis",
+        "widthM",
+        "heightM",
+        "source",
+        "confidence"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": ["window", "door", "opening"],
+          "description": "Opening kind."
+        },
+        "hostSurfaceId": {
+          "type": "string",
+          "description": "id of the wall this opening cuts into. May be \"\" when unknown; the consumer then falls back to geometric projection onto the best-containing wall."
+        },
+        "originM": { "$ref": "#/$defs/vector3" },
+        "normal": { "$ref": "#/$defs/vector3" },
+        "uAxis": {
+          "$ref": "#/$defs/vector3",
+          "description": "In-plane axis along which widthM is measured."
+        },
+        "vAxis": {
+          "$ref": "#/$defs/vector3",
+          "description": "In-plane axis along which heightM is measured."
+        },
+        "widthM": { "type": "number", "exclusiveMinimum": 0 },
+        "heightM": { "type": "number", "exclusiveMinimum": 0 },
+        "source": { "$ref": "#/$defs/source" },
+        "confidence": { "$ref": "#/$defs/confidence" }
+      }
+    }
+  },
+  "properties": {
+    "formatVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "units": {
+      "type": "string",
+      "const": "meters"
+    },
+    "coordinateSystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handedness", "xSemantic", "ySemantic", "zSemantic"],
+      "properties": {
+        "handedness": { "type": "string", "const": "right" },
+        "xSemantic": { "type": "string", "const": "wall-horizontal" },
+        "ySemantic": { "type": "string", "const": "wall-outward" },
+        "zSemantic": { "type": "string", "const": "up" }
+      }
+    },
+    "originM": { "$ref": "#/$defs/vector3" },
+    "surfaces": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/surface" }
+    },
+    "objects": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/object" }
+    },
+    "openings": {
+      "type": "array",
+      "description": "Optional (0.1.1+). Windows/doors/openings cut into walls. Consumers that ignore it still import valid, hole-less walls.",
+      "items": { "$ref": "#/$defs/opening" }
+    }
+  }
+}

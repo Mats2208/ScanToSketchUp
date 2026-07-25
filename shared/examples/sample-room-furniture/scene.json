@@ -1,0 +1,292 @@
+{
+  "formatVersion": "0.1.2",
+  "units": "meters",
+  "coordinateSystem": {
+    "handedness": "right",
+    "xSemantic": "wall-horizontal",
+    "ySemantic": "wall-outward",
+    "zSemantic": "up"
+  },
+  "originM": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "surfaces": [
+    {
+      "id": "wall_main",
+      "type": "wall",
+      "originM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "uAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "vAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "widthM": 4.0,
+      "heightM": 2.5,
+      "thicknessM": 0.1,
+      "source": "measured",
+      "confidence": 0.92
+    },
+    {
+      "id": "floor",
+      "type": "floor",
+      "originM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "uAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "vAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "widthM": 4.0,
+      "heightM": 2.0,
+      "thicknessM": 0.0,
+      "source": "measured",
+      "confidence": 0.88
+    },
+    {
+      "id": "wall_second",
+      "type": "wall",
+      "originM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "uAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "widthM": 2.0,
+      "heightM": 2.5,
+      "thicknessM": 0.1,
+      "source": "measured",
+      "confidence": 0.85
+    }
+  ],
+  "objects": [
+    {
+      "id": "proxy_001",
+      "type": "table",
+      "centerM": [
+        2.0,
+        1.0,
+        0.375
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "dimensionsM": [
+        1.4,
+        0.75,
+        0.8
+      ],
+      "source": "measured",
+      "confidence": 0.9
+    },
+    {
+      "id": "proxy_002",
+      "type": "chair",
+      "centerM": [
+        2.0,
+        1.65,
+        0.45
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "dimensionsM": [
+        0.45,
+        0.9,
+        0.5
+      ],
+      "source": "measured",
+      "confidence": 0.9
+    },
+    {
+      "id": "proxy_003",
+      "type": "sofa",
+      "centerM": [
+        0.45,
+        1.0,
+        0.4
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "yAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "dimensionsM": [
+        1.8,
+        0.8,
+        0.85
+      ],
+      "source": "measured",
+      "confidence": 0.9
+    },
+    {
+      "id": "proxy_004",
+      "type": "storage",
+      "centerM": [
+        3.5,
+        0.22,
+        0.9
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "dimensionsM": [
+        0.8,
+        1.8,
+        0.4
+      ],
+      "source": "measured",
+      "confidence": 0.6
+    },
+    {
+      "id": "proxy_005",
+      "type": "chair",
+      "centerM": [
+        3.3,
+        1.55,
+        0.45
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "dimensionsM": [
+        0.45,
+        0.9,
+        0.5
+      ],
+      "source": "measured",
+      "confidence": 0.2
+    },
+    {
+      "id": "proxy_006",
+      "type": "unknown_box",
+      "centerM": [
+        1.0,
+        1.7,
+        0.3
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "dimensionsM": [
+        0.4,
+        0.6,
+        0.5
+      ],
+      "source": "measured",
+      "confidence": 0.66
+    }
+  ]
+}

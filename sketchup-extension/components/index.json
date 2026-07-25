@@ -1,0 +1,47 @@
+{
+  "formatVersion": "1.0.0",
+  "components": [
+    {
+      "componentId": "tank_80gal_v1",
+      "name": "80 Gallon Tank",
+      "category": "tanks",
+      "file": "tanks/tank_80gal_v1.skp",
+      "mountType": "floor",
+      "widthM": 0.71,
+      "depthM": 0.69,
+      "heightM": 1.79,
+      "originConvention": "bottom-center",
+      "primitive": { "shape": "cylinder", "diameterM": 0.70, "heightM": 1.79 },
+      "clearance": { "frontM": 0.60, "leftM": 0.15, "rightM": 0.15 },
+      "connections": []
+    },
+    {
+      "componentId": "panel_main_v1",
+      "name": "Main Electrical Panel",
+      "category": "panels",
+      "file": "panels/panel_main_v1.skp",
+      "mountType": "wall",
+      "widthM": 0.40,
+      "depthM": 0.18,
+      "heightM": 0.60,
+      "originConvention": "back-center",
+      "primitive": { "shape": "box" },
+      "clearance": { "frontM": 0.90, "leftM": 0.15, "rightM": 0.15 },
+      "connections": []
+    },
+    {
+      "componentId": "box_small_v1",
+      "name": "Small Utility Box",
+      "category": "boxes",
+      "file": "boxes/box_small_v1.skp",
+      "mountType": "free",
+      "widthM": 0.40,
+      "depthM": 0.50,
+      "heightM": 0.60,
+      "originConvention": "center",
+      "primitive": { "shape": "box" },
+      "clearance": {},
+      "connections": []
+    }
+  ]
+}

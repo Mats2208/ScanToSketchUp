@@ -1,0 +1,136 @@
+{
+  "objects" : [
+
+  ],
+  "originM" : [
+    0,
+    0,
+    0
+  ],
+  "surfaces" : [
+    {
+      "id" : "floor",
+      "vAxis" : [
+        0,
+        1,
+        0
+      ],
+      "uAxis" : [
+        1,
+        0,
+        0
+      ],
+      "heightM" : 1.6788789518806309,
+      "confidence" : 0.842758651710121,
+      "source" : "measured",
+      "type" : "floor",
+      "thicknessM" : 0,
+      "originM" : [
+        0.020897108477726523,
+        -1.6752223108391253,
+        6.716388463120742e-13
+      ],
+      "normal" : [
+        0,
+        0,
+        1
+      ],
+      "widthM" : 3.803674249265392
+    },
+    {
+      "id" : "wall_main",
+      "vAxis" : [
+        0,
+        0,
+        1
+      ],
+      "uAxis" : [
+        1,
+        0,
+        -0
+      ],
+      "heightM" : 2.685159683227539,
+      "confidence" : 1,
+      "source" : "measured",
+      "type" : "wall",
+      "thicknessM" : 0.1,
+      "originM" : [
+        0,
+        -0.0002673261070143328,
+        -0.13617914631154027
+      ],
+      "normal" : [
+        0,
+        -1,
+        0
+      ],
+      "widthM" : 3.847029779194425
+    },
+    {
+      "id" : "wall_second",
+      "vAxis" : [
+        0,
+        0,
+        1
+      ],
+      "uAxis" : [
+        -0.03852374242640573,
+        0.9992576851190409,
+        0
+      ],
+      "heightM" : 2.6721482276916504,
+      "confidence" : 0.6706863441425178,
+      "source" : "measured",
+      "type" : "wall",
+      "thicknessM" : 0.1,
+      "originM" : [
+        0.14009692338269109,
+        -1.1880402608305578,
+        -0.13511424972798314
+      ],
+      "normal" : [
+        0.9992576851190407,
+        0.03852374242640572,
+        -0
+      ],
+      "widthM" : 1.19502284350389
+    },
+    {
+      "id" : "ceiling",
+      "vAxis" : [
+        0,
+        -1,
+        0
+      ],
+      "uAxis" : [
+        1,
+        0,
+        0
+      ],
+      "heightM" : 1.7984900961373689,
+      "confidence" : 0.8593255048260666,
+      "source" : "measured",
+      "type" : "ceiling",
+      "thicknessM" : 0,
+      "originM" : [
+        0.029534963198578623,
+        0.00629841166028644,
+        2.4453445773333966
+      ],
+      "normal" : [
+        0,
+        0,
+        -1
+      ],
+      "widthM" : 3.8003160680244896
+    }
+  ],
+  "coordinateSystem" : {
+    "handedness" : "right",
+    "xSemantic" : "wall-horizontal",
+    "zSemantic" : "up",
+    "ySemantic" : "wall-outward"
+  },
+  "formatVersion" : "0.1.0",
+  "units" : "meters"
+}

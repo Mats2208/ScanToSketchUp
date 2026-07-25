@@ -1,0 +1,103 @@
+# Release - build the SketchUp extension .rbz and attach it to a GitHub Release.
+#
+# Without this, installing the extension means cloning the repo and running rake,
+# which is a wall for the designers this tool is actually for. Tag and push:
+#
+#     git tag ext-v0.10.2 && git push origin ext-v0.10.2
+#
+# The .rbz is built by tools/rbz_writer.rb - pure Ruby, no external zip tool - so
+# the artifact is reproducible from the tag.
+name: release-extension
+
+on:
+  push:
+    tags: ['ext-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Install deps
+        run: gem install rake minitest webrick --no-document
+
+      - name: Unit tests (SketchUp-free)
+        working-directory: sketchup-extension
+        run: rake test
+
+      - name: Check the tag matches the version in the code
+        if: startsWith(github.ref, 'refs/tags/ext-v')
+        run: |
+          TAG_V="${GITHUB_REF_NAME#ext-v}"
+          CODE_V=$(ruby -e 'require "./sketchup-extension/src/scan_to_sketchup/version"; print ScanToSketchUp::VERSION')
+          echo "tag=$TAG_V code=$CODE_V"
+          if [ "$TAG_V" != "$CODE_V" ]; then
+            echo "::error::Tag ext-v$TAG_V does not match VERSION $CODE_V in src/scan_to_sketchup/version.rb"
+            exit 1
+          fi
+
+      - name: Build the .rbz
+        id: build
+        working-directory: sketchup-extension
+        run: |
+          rake build
+          RBZ=$(ls package/*.rbz | head -1)
+          NAME=$(basename "$RBZ")
+          # Write the sidecar from inside package/ so it records a BARE filename.
+          # `sha256sum "package/x.rbz"` embeds that path, and the release notes tell
+          # people to run `sha256sum -c x.rbz.sha256` next to the downloaded file --
+          # which then fails looking for a package/ directory they never had.
+          (cd package && sha256sum "$NAME" > "$NAME.sha256")
+          cat "$RBZ.sha256"
+          echo "path=sketchup-extension/$RBZ" >> "$GITHUB_OUTPUT"
+          echo "sha=sketchup-extension/$RBZ.sha256" >> "$GITHUB_OUTPUT"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Upload as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build.outputs.name }}
+          path: |
+            ${{ steps.build.outputs.path }}
+            ${{ steps.build.outputs.sha }}
+
+      - name: Publish the Release
+        if: startsWith(github.ref, 'refs/tags/ext-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: SketchUp extension ${{ github.ref_name }}
+          files: |
+            ${{ steps.build.outputs.path }}
+            ${{ steps.build.outputs.sha }}
+          body: |
+            ## Install
+
+            Download the `.rbz` below, then in SketchUp:
+            **Extensions > Extension Manager > Install Extension...** and pick the file.
+
+            SketchUp will warn that the extension is unsigned - this build is not
+            signed by Trimble. Install it anyway, or build it yourself from source
+            with `cd sketchup-extension && rake build`.
+
+            ## Configure
+
+            The extension ships with **no backend**. Importing a local `.scanpkg`
+            needs no server at all. For the cloud features, point it at your own
+            self-hosted server under **Extensions > ScanToSketchUp > Settings >
+            Server** - setup takes about ten minutes, see
+            [the self-hosting guide](https://github.com/Mats2208/ScanToSketchUp/blob/main/docs/selfhost/README.md).
+
+            ## Verify the download
+
+            ```
+            sha256sum -c ${{ steps.build.outputs.name }}.sha256
+            ```

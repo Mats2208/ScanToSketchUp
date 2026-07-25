@@ -1,0 +1,17 @@
+{
+  "measurementsFile" : "measurements.json",
+  "sceneFile" : "scene.json",
+  "createdAt" : "2026-07-01T04:22:49Z",
+  "generator" : {
+    "version" : "0.1.0",
+    "name" : "ScanToSketchUp iOS"
+  },
+  "format" : "scanpkg",
+  "meshFile" : "reference_mesh.ply",
+  "status" : "complete",
+  "units" : "meters",
+  "scanId" : "253AD266-11DC-4E60-A6EE-B871B30094D8",
+  "projectName" : "Nuevo escaneo 2",
+  "previewFile" : "preview.png",
+  "formatVersion" : "0.1.0"
+}

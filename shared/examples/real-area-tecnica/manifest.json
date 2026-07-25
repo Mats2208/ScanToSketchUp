@@ -1,0 +1,17 @@
+{
+  "meshFile" : "reference_mesh.ply",
+  "previewFile" : "preview.png",
+  "generator" : {
+    "name" : "ScanToSketchUp iOS",
+    "version" : "0.1.0"
+  },
+  "projectName" : "Área técnica ",
+  "formatVersion" : "0.1.0",
+  "measurementsFile" : "measurements.json",
+  "format" : "scanpkg",
+  "createdAt" : "2026-07-01T07:13:21Z",
+  "sceneFile" : "scene.json",
+  "status" : "complete",
+  "units" : "meters",
+  "scanId" : "9C64CD93-C498-49E8-83BB-8059063FF1F8"
+}
